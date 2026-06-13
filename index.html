@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toko Bangunan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Dashboard Toko Bangunan</h1>
+
+    <h2>Produk</h2>
+    <table border="1">
+        <tr>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Stok</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.stock }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('add_product') }}">Tambah Produk</a>
+
+    <h2>Transaksi</h2>
+    <table border="1">
+        <tr>
+            <th>Barang</th>
+            <th>Total Harga</th>
+        </tr>
+        {% for transaction in transactions %}
+        <tr>
+            <td>{{ transaction.items }}</td>
+            <td>{{ transaction.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('add_transaction') }}">Tambah Transaksi</a>
+
+    <h2>Analisis Apriori</h2>
+    <a href="{{ url_for('apriori_analysis') }}">Lihat Analisis Apriori</a>
+</body>
+</html>
