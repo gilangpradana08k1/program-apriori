@@ -12,3 +12,4 @@ class TransactionForm(FlaskForm):
     items = StringField('Daftar Barang', validators=[DataRequired()])
     total = FloatField('Total Harga', validators=[DataRequired()])
     submit = SubmitField('Simpan')
+    
